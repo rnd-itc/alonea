@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وحيد/ة في الملجأ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --t:#0ab5aa;--td:#047a75;--p:#e8559a;--pd:#a0185c;
+  --tk:#93c5fd;--kd:#1e3a5f;
+  --bg1:#e8f7f5;--bg2:#eef3fc;--bg3:#f9eef5;
+  --paper:#ffffff;--border:#c0dde8;
+  --ink:#0a1820;--ink2:#1a2838;--ink3:#6a8898;
+}
+html,body{min-height:100vh;background:linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);color:var(--ink);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+html::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 10% 5%,rgba(10,181,170,.1) 0%,transparent 55%),
+    radial-gradient(ellipse 55% 40% at 92% 92%,rgba(147,197,253,.12) 0%,transparent 55%),
+    radial-gradient(ellipse 40% 35% at 85% 8%,rgba(232,85,154,.06) 0%,transparent 50%)}
+.sc{display:none;flex-direction:column;min-height:100vh;position:relative;z-index:1;padding-bottom:52px}
+.sc.on{display:flex}
+/* COVER */
+.cover{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(165deg,var(--td) 0%,#1a6080 35%,var(--kd) 70%,#2a1a5a 100%);position:relative;overflow:hidden}
+.cv-glow{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(147,197,253,.22) 0%,rgba(10,181,170,.1) 40%,transparent 70%);pointer-events:none}
+@keyframes breathGlow{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}}
+.cv-glow{animation:breathGlow 4.5s ease-in-out infinite}
+.cv-stars{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(1.5px 1.5px at 8% 12%,rgba(255,255,255,.6) 0%,transparent 100%),
+  radial-gradient(2px 2px at 22% 48%,rgba(147,197,253,.7) 0%,transparent 100%),
+  radial-gradient(1px 1px at 38% 22%,rgba(255,255,255,.45) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 52% 78%,rgba(232,85,154,.5) 0%,transparent 100%),
+  radial-gradient(2px 2px at 66% 15%,rgba(255,255,255,.55) 0%,transparent 100%),
+  radial-gradient(1px 1px at 80% 60%,rgba(147,197,253,.5) 0%,transparent 100%),
+  radial-gradient(1px 1px at 14% 75%,rgba(10,181,170,.55) 0%,transparent 100%),
+  radial-gradient(1.5px 1.5px at 60% 55%,rgba(10,181,170,.6) 0%,transparent 100%)}
+.cv-top{padding:44px 26px 0;position:relative;z-index:1}
+.cv-org{font-size:.8rem;font-weight:700;color:rgba(147,197,253,.45);letter-spacing:.06em}
+.cv-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 26px;position:relative;z-index:1}
+.cv-ico{font-size:4.5rem;margin-bottom:18px;filter:drop-shadow(0 0 20px rgba(10,181,170,.45))}
+@keyframes flicker{0%,100%{filter:drop-shadow(0 0 18px rgba(147,197,253,.5))}50%{filter:drop-shadow(0 0 30px rgba(232,85,154,.55))}}
+.cv-ico{animation:flicker 3.5s ease-in-out infinite}
+.cv-tag{font-size:.88rem;font-weight:700;color:rgba(147,197,253,.9);letter-spacing:.06em;margin-bottom:14px}
+.cv-h1{font-family:'Cairo',sans-serif;font-size:min(17vw,84px);font-weight:900;line-height:1.05;color:#fff;margin-bottom:14px}
+.cv-h1 em{display:block;background:linear-gradient(135deg,var(--p),var(--tk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+.cv-rule{width:44px;height:2px;background:linear-gradient(90deg,var(--tk),var(--p));margin:0 auto 20px;border-radius:1px}
+.cv-sub{font-family:'Cairo',sans-serif;font-size:1.18rem;color:rgba(255,255,255,.6);line-height:1.9;max-width:295px;margin-bottom:32px}
+.cv-bot{padding:0 26px 52px;position:relative;z-index:1}
+/* BUTTONS */
+.btn{display:flex;align-items:center;justify-content:center;padding:18px 24px;border-radius:14px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.25rem;font-weight:700;width:100%;transition:transform .12s,box-shadow .18s}
+.btn:active{transform:scale(.97)}
+.btn-t{background:linear-gradient(135deg,var(--t),var(--td));color:#fff;box-shadow:0 6px 24px rgba(10,181,170,.3)}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;box-shadow:0 6px 22px rgba(232,85,154,.28)}
+.btn-kd{background:var(--kd);color:#fff;box-shadow:0 5px 20px rgba(30,58,95,.25)}
+.btn-ghost{background:transparent;color:var(--td);border:2px solid var(--border)}
+/* NAV */
+.nav{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;background:rgba(232,247,245,.92);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border)}
+.nav-back{background:none;border:none;color:var(--ink3);font-family:'Cairo',sans-serif;font-size:.95rem;cursor:pointer}
+.nav-title{font-size:.88rem;font-weight:700;color:var(--t)}
+/* PROG */
+.prog{display:flex;gap:6px;padding:0 20px 12px}
+.pd{flex:1;height:5px;border-radius:50px;background:var(--border);transition:all .35s}
+.pd.done{background:var(--td)}.pd.cur{background:var(--p)}
+/* TYPE */
+.pad{padding:22px 20px 0}
+.lbl{font-size:.88rem;font-weight:700;color:var(--t);letter-spacing:.06em;text-transform:uppercase;margin-bottom:7px}
+.h2{font-family:'Cairo',sans-serif;font-size:2.1rem;font-weight:900;color:var(--kd);margin-bottom:9px;line-height:1.25}
+.body{font-size:1.15rem;line-height:1.9;color:var(--ink2);margin-bottom:12px}
+/* FEELING GRID */
+.feel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px;margin-bottom:14px}
+.fb{background:var(--paper);border:2px solid var(--border);border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:all .2s;box-shadow:0 2px 10px rgba(30,58,95,.05)}
+.fb:active{transform:scale(.97)}
+.fb.sel-t{border-color:var(--t);background:rgba(10,181,170,.08)}
+.fb.sel-p{border-color:var(--p);background:rgba(232,85,154,.08)}
+.fb.sel-k{border-color:var(--kd);background:rgba(30,58,95,.06)}
+.fb-ico{font-size:2rem;display:block;margin-bottom:6px}
+.fb-n{font-size:.98rem;font-weight:700;color:var(--kd);line-height:1.4}
+.fb.sel-t .fb-n{color:var(--td)}.fb.sel-p .fb-n{color:var(--pd)}
+/* RESPONSE */
+.resp-block{margin:0 20px 14px;border-radius:18px;padding:20px;border-right:5px solid var(--t);background:rgba(10,181,170,.07)}
+.resp-block.p{border-right-color:var(--p);background:rgba(232,85,154,.06)}
+.resp-block.k{border-right-color:var(--kd);background:rgba(30,58,95,.05)}
+.rb-p{font-family:'Cairo',sans-serif;font-size:1.15rem;line-height:1.9;color:var(--ink2)}
+.rb-p strong{color:var(--td)}.resp-block.p .rb-p strong{color:var(--pd)}.resp-block.k .rb-p strong{color:var(--kd)}
+/* TOOLS */
+.tools-intro{margin:0 20px 14px;border-radius:20px;background:linear-gradient(140deg,var(--kd) 0%,#0a3850 100%);padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 5px 24px rgba(30,58,95,.18)}
+.ti-blob{position:absolute;top:-25px;left:-25px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(10,181,170,.2) 0%,transparent 65%)}
+.ti-ico{font-size:1.8rem;display:block;margin-bottom:8px;position:relative;z-index:1}
+.ti-text{font-family:'Cairo',sans-serif;font-size:1.12rem;color:rgba(255,255,255,.88);line-height:1.9;position:relative;z-index:1}
+.ti-text strong{color:var(--tk);font-weight:700}
+.tool-card{margin:0 20px 10px;background:var(--paper);border-radius:20px;border:1.5px solid var(--border);overflow:hidden;box-shadow:0 3px 14px rgba(30,58,95,.07)}
+.tc-head{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .2s}
+.tc-head:active{background:rgba(10,181,170,.05)}
+.tc-ico-wrap{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.tc-ico-wrap.t{background:rgba(10,181,170,.1)}.tc-ico-wrap.p{background:rgba(232,85,154,.1)}.tc-ico-wrap.k{background:rgba(30,58,95,.08)}
+.tc-title{font-size:1.08rem;font-weight:700;color:var(--kd);margin-bottom:2px}
+.tc-tag{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tc-tag.t{color:var(--td)}.tc-tag.p{color:var(--pd)}.tc-tag.k{color:var(--kd)}
+.tc-arrow{margin-right:auto;font-size:.9rem;color:var(--ink3);transition:transform .25s;flex-shrink:0}
+.tc-body{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.tc-body.open{max-height:600px}
+.tc-inner{padding:0 18px 18px;border-top:1px solid var(--border)}
+.tc-desc{font-size:1.05rem;line-height:1.85;color:var(--ink2);margin-top:12px;margin-bottom:10px}
+.tc-steps{display:flex;flex-direction:column;gap:7px}
+.tc-step{display:flex;gap:10px;align-items:flex-start}
+.ts-num{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#fff;margin-top:1px}
+.ts-num.t{background:var(--t)}.ts-num.p{background:var(--p)}.ts-num.k{background:var(--kd)}
+.ts-text{font-size:1rem;line-height:1.8;color:var(--ink2)}
+.tc-note{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:.9rem;line-height:1.7}
+.tc-note.t{background:rgba(10,181,170,.07);color:var(--td)}.tc-note.p{background:rgba(232,85,154,.07);color:var(--pd)}
+/* PRESENCE */
+.presence-box{background:var(--paper);border-radius:18px;border:1.5px solid var(--border);padding:20px;margin:0 20px 12px;box-shadow:0 2px 12px rgba(30,58,95,.06)}
+.pb-q{font-family:'Cairo',sans-serif;font-size:1.12rem;font-weight:700;color:var(--kd);margin-bottom:4px}
+.pb-hint{font-size:.88rem;color:var(--ink3);margin-bottom:9px;line-height:1.5}
+input.pb-inp{width:100%;background:rgba(232,247,245,.7);border:2px solid var(--border);border-radius:11px;padding:13px 15px;font-family:'Cairo',sans-serif;font-size:1.15rem;color:var(--ink);transition:border-color .2s}
+input.pb-inp:focus{outline:none;border-color:var(--t)}
+input.pb-inp::placeholder{color:var(--ink3)}
+.viz-box{margin:0 20px 14px;border-radius:20px;background:linear-gradient(145deg,var(--kd) 0%,#16304a 100%);padding:24px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 5px 22px rgba(30,58,95,.18);display:none}
+.vb-blob{position:absolute;top:-20px;right:-20px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(10,181,170,.16) 0%,transparent 65%)}
+.vb-ico{font-size:3rem;display:block;margin-bottom:10px;position:relative;z-index:1}
+.vb-lbl{font-size:.72rem;font-weight:700;color:rgba(147,197,253,.5);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;position:relative;z-index:1}
+.vb-text{font-family:'Cairo',sans-serif;font-size:1.12rem;color:rgba(255,255,255,.9);line-height:1.9;position:relative;z-index:1}
+.vb-name{color:var(--tk);font-weight:700}
+/* ANCHORS */
+.anchor-list{padding:0 20px;margin-bottom:14px;display:flex;flex-direction:column;gap:7px}
+.anch{background:var(--paper);border:2px solid var(--border);border-radius:14px;padding:15px 17px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:1.08rem;line-height:1.8;color:var(--ink2);transition:all .2s}
+.anch.sel{border-color:var(--t);background:rgba(10,181,170,.08);color:var(--td)}
+.anch:active{transform:scale(.99)}
+/* FINAL */
+.final-hero{background:linear-gradient(160deg,var(--kd) 0%,#0d3a50 45%,var(--td) 100%);padding:50px 26px;text-align:center;position:relative;overflow:hidden}
+.fh-b1{position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(147,197,253,.12) 0%,transparent 65%)}
+.fh-b2{position:absolute;bottom:-30px;left:-30px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(232,85,154,.1) 0%,transparent 65%)}
+.fh-lbl{font-size:.7rem;font-weight:700;color:rgba(147,197,253,.44);letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px;position:relative;z-index:1}
+.fh-ico{font-size:4rem;display:block;margin-bottom:14px;position:relative;z-index:1}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.fh-ico{animation:pulse 2.5s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(147,197,253,.5))}
+.fh-title{font-family:'Cairo',sans-serif;font-size:2.4rem;font-weight:900;color:#fff;line-height:1.2;margin-bottom:10px;position:relative;z-index:1}
+.fh-anch{font-family:'Cairo',sans-serif;font-size:1.1rem;color:rgba(255,255,255,.72);line-height:1.9;max-width:300px;margin:0 auto 22px;position:relative;z-index:1}
+.fh-rule{width:44px;height:2px;background:rgba(255,255,255,.2);margin:20px auto;position:relative;z-index:1}
+.hl-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px 22px;position:relative;z-index:1}
+.hl-n{font-family:'Cairo',sans-serif;font-size:2.8rem;font-weight:900;color:#fff;letter-spacing:.03em}
+.hl-s{font-size:.88rem;color:rgba(255,255,255,.48);margin-top:4px}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.u{animation:up .5s ease both}
+</style>
+</head>
+<body>
+
+<!-- الغلاف -->
+<div id="s0" class="sc on">
+<div class="cover">
+  <div class="cv-glow"></div><div class="cv-stars"></div>
+  <div class="cv-top"><div class="cv-org">الائتلاف الإسرائيلي للصدمات النفسية</div></div>
+  <div class="cv-mid">
+    <div class="cv-ico u">🌟</div>
+    <div class="cv-tag u">أنت لست وحدك</div>
+    <h1 class="cv-h1 u">وحيد/ة<em>في الملجأ.</em></h1>
+    <div class="cv-rule"></div>
+    <p class="cv-sub u">حين يجدك الإنذار وحيداً — يوجد هنا من يرافقك.</p>
+  </div>
+  <div class="cv-bot"><button class="btn btn-t u" onclick="go(1)">أنا هنا &#8592;</button></div>
+</div>
+</div>
+
+<!-- الخطوة 1 -->
+<div id="s1" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(0)">رجوع &#8594;</button><span class="nav-title">ما تشعر/ين به</span></div>
+  <div class="prog" id="pg1"></div>
+  <div class="pad" style="margin-bottom:14px">
+    <div class="lbl">أولاً</div>
+    <div class="h2">ما الذي تمر<br>به الآن؟</div>
+    <p class="body">اختر/ي ما يصفك — وستحصل/ين على أدوات بُنيت خصيصاً لك:</p>
+  </div>
+  <div class="feel-grid" id="feel-grid">
+    <div class="fb" onclick="pickFeel(this,'alone','p')"><span class="fb-ico">💔</span><span class="fb-n">أشعر بالوحدة</span></div>
+    <div class="fb" onclick="pickFeel(this,'fear','p')"><span class="fb-ico">😰</span><span class="fb-n">خائف/ة</span></div>
+    <div class="fb" onclick="pickFeel(this,'miss','t')"><span class="fb-ico">🤍</span><span class="fb-n">مشتاق/ة</span></div>
+    <div class="fb" onclick="pickFeel(this,'worry','k')"><span class="fb-ico">😟</span><span class="fb-n">قلق/ة</span></div>
+    <div class="fb" onclick="pickFeel(this,'ok','t')"><span class="fb-ico">😐</span><span class="fb-n">بخير نسبياً</span></div>
+    <div class="fb" onclick="pickFeel(this,'calm','t')"><span class="fb-ico">😌</span><span class="fb-n">أحاول البقاء هادئاً/ة</span></div>
+  </div>
+  <div class="resp-block" id="feel-resp" style="display:none">
+    <p class="rb-p" id="feel-resp-text"></p>
+  </div>
+  <div id="feel-next" style="display:none;padding:0 20px">
+    <button class="btn btn-t" onclick="go(2)">إلى أدواتي &#8592;</button>
+  </div>
+</div>
+
+<!-- الخطوة 2 -->
+<div id="s2" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(1)">رجوع &#8594;</button><span class="nav-title" id="tools-nav-title">أدوات</span></div>
+  <div class="prog" id="pg2"></div>
+  <div class="pad" style="margin-bottom:14px">
+    <div class="lbl" id="tools-lbl">أدوات لك</div>
+    <div class="h2" id="tools-h2">أدوات<br>مخصصة.</div>
+    <p class="body" id="tools-body">افتح/ي كل أداة، اقرأ/ي، وتدرّب/ي:</p>
+  </div>
+  <div class="tools-intro" id="tools-intro">
+    <div class="ti-blob"></div>
+    <span class="ti-ico" id="tools-intro-ico"></span>
+    <p class="ti-text" id="tools-intro-text"></p>
+  </div>
+  <div id="tools-list"></div>
+  <div style="padding:0 20px"><button class="btn btn-t" onclick="go(3)">التالي — الحضور من البُعد &#8592;</button></div>
+</div>
+
+<!-- الخطوة 3 -->
+<div id="s3" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(2)">رجوع &#8594;</button><span class="nav-title">الحضور من البُعد</span></div>
+  <div class="prog" id="pg3"></div>
+  <div class="pad" style="margin-bottom:14px">
+    <div class="lbl">حتى من البُعد</div>
+    <div class="h2">شخص<br>معك.</div>
+    <p class="body">من الشخص الذي تودّ وجوده معك الآن؟</p>
+  </div>
+  <div class="presence-box">
+    <div class="pb-q">اسم/أسماء شخص يحبك:</div>
+    <div class="pb-hint">الشريك/ة، أحد الوالدين، صديق/ة، أخ/أخت...</div>
+    <input type="text" class="pb-inp" id="person-name" placeholder="اكتب/ي اسماً..." oninput="updateViz()">
+  </div>
+  <div class="viz-box" id="viz-box">
+    <div class="vb-blob"></div>
+    <span class="vb-ico">💙</span>
+    <div class="vb-lbl">هم معك الآن</div>
+    <div class="vb-text" id="viz-text"></div>
+  </div>
+  <div style="padding:0 20px">
+    <button class="btn btn-p" style="margin-bottom:10px" onclick="sendMsg()">💌 أرسل/ي رسالة الآن</button>
+    <button class="btn btn-ghost" onclick="go(4)">بدون إرسال — التالي &#8592;</button>
+  </div>
+</div>
+
+<!-- الخطوة 4 -->
+<div id="s4" class="sc">
+  <div class="nav"><button class="nav-back" onclick="go(3)">رجوع &#8594;</button><span class="nav-title">جملة تثبيت</span></div>
+  <div class="prog" id="pg4"></div>
+  <div class="pad" style="margin-bottom:14px">
+    <div class="lbl">مرساة واحدة</div>
+    <div class="h2">جملة تحملك<br>الآن.</div>
+    <p class="body">اختر/ي جملة — قلها/ي في قلبك مرتين:</p>
+  </div>
+  <div class="anchor-list">
+    <div class="anch" onclick="pickAnch(this,'حتى وحيداً/ة — أنا بخير. معي نفسي.')">حتى وحيداً/ة — أنا بخير. معي نفسي.</div>
+    <div class="anch" onclick="pickAnch(this,'إنهم يفكرون بي الآن. حتى لو لم يستطيعوا التواجد هنا.')">إنهم يفكرون بي الآن. حتى لو لم يستطيعوا التواجد هنا.</div>
+    <div class="anch" onclick="pickAnch(this,'مررت بإنذارات وحيداً — وخرجت منها. وسأخرج من هذا أيضاً.')">مررت بإنذارات وحيداً — وخرجت منها. وسأخرج من هذا أيضاً.</div>
+    <div class="anch" onclick="pickAnch(this,'الملجأ يؤدي عمله. وأنا أؤدي دوري.')">الملجأ يؤدي عمله. وأنا أؤدي دوري.</div>
+    <div class="anch" onclick="pickAnch(this,'بعد قليل — سنتحدث. والآن — أتنفس.')">بعد قليل — سنتحدث. والآن — أتنفس.</div>
+  </div>
+  <div id="anch-next" style="display:none;padding:0 20px">
+    <button class="btn btn-kd" onclick="go(5)">انتهينا &#8592;</button>
+  </div>
+</div>
+
+<!-- الختام -->
+<div id="s5" class="sc">
+  <div class="final-hero">
+    <div class="fh-b1"></div><div class="fh-b2"></div>
+    <div class="fh-lbl">✦ &nbsp; تم وانتهى &nbsp; ✦</div>
+    <span class="fh-ico">🌟</span>
+    <div class="fh-title">تمسّكت/ي<br>بنفسك.</div>
+    <div class="fh-anch" id="final-anchor"></div>
+    <div class="fh-rule"></div>
+    <p style="font-size:1rem;color:rgba(255,255,255,.6);line-height:1.9;max-width:290px;margin:0 auto 24px;position:relative;z-index:1;font-family:'Cairo',sans-serif">
+      أن تكون/ي وحيداً/ة في الملجأ وتعتني بنفسك — هذه قوة حقيقية.
+    </p>
+    <div class="hl-box"><div class="hl-n">5486*</div><div class="hl-s">مركز الصمود الوطني — الائتلاف الإسرائيلي للصدمات النفسية</div></div>
+  </div>
+  <div style="padding:18px 20px 8px;background:linear-gradient(155deg,var(--bg1),var(--bg2))">
+    <button class="btn btn-t" style="margin-bottom:10px" onclick="window.location.href='tel:5486'">📞 تحدّث/ي مع أحد الآن</button>
+    <button class="btn btn-ghost" onclick="go(0)">&#8635; إنذار آخر</button>
+  </div>
+</div>
+
+<script>
+var TOTAL=4, selFeel='', selAnch='', personName='';
+
+var FEEL_DATA={
+  alone:{cls:'p',label:'أشعر بالوحدة',
+    resp:'الوحدة في الملجأ من أصعب التجارب. <strong>هذا الشعور منطقي تماماً</strong> — ونحن هنا معك الآن.',
+    nav:'أدوات — الوحدة',h2:'أن تكون<br>مع نفسك.',
+    body:'حين تشعر/ين بالوحدة — يضخّم الجسم "الضوضاء". هذه الأدوات تساعد على خلق حضور وسط الوحدة:',
+    intrIco:'💙',intrText:'أن تكون/ي وحيداً/ة لا يعني ألا يفكر بك أحد. <strong>إنهم هناك — حتى بدون أن تراهم.</strong>',
+    tools:[
+      {ico:'🫀',title:'جسدك — حضورك',tag:'جسد',tagCls:'t',desc:'حين تشعر/ين بالوحدة، يمكن للجسم أن يكون "الشخص" الذي لديك. لنستخدمه.',steps:[
+        {t:'ضع/ي يدك اليمنى على قلبك. اشعر/ي بنبضاته — إنها هناك، من أجلك.'},
+        {t:'ضع/ي يدك اليسرى على بطنك. اشعر/ي بها ترتفع وتنخفض.'},
+        {t:'قل/ي في قلبك: "أنا هنا. لن أذهب إلى أي مكان."'},
+        {t:'نَفَس عميق واحد. أنت لست وحيداً/ة تماماً — جسدك معك.'}
+      ],note:{cls:'t',text:'نصيحة: افعل/ي ذلك بعيون مغمضة — التركيز على الجسد يساعد الرأس على التوقف عن الركض.'}},
+      {ico:'📝',title:'الكتابة لنفسك',tag:'مشاعر',tagCls:'p',desc:'الكتابة تحوّل الوحدة إلى حوار — معك أنت.',steps:[
+        {t:'افتح/ي ملاحظات الهاتف (أو في خيالك).'},
+        {t:'اكتب/ي: "أشعر بالوحدة لأن..." — ودع/ي ذلك يخرج.'},
+        {t:'اكتب/ي: "الشيء الذي أريد سماعه الآن هو..."'},
+        {t:'اكتب/ي ذلك لنفسك — كأنك شخص يحبك.'}
+      ],note:{cls:'p',text:'حتى كلمتان تكفيان. لا يجب أن تكون الكتابة مثالية.'}},
+      {ico:'🌐',title:'الارتباط باللحظة الحالية',tag:'أفكار',tagCls:'k',desc:'حين يركض الرأس نحو "وحيد"، أوقفه بأسئلة من اللحظة:',steps:[
+        {t:'٥ أشياء تراها الآن في الملجأ — قلها/ي بصوت عالٍ.'},
+        {t:'٣ أشياء تسمعها/ين — حتى أصوات صغيرة.'},
+        {t:'شيء واحد تشعر/ين به في اللمس — الأرض، الجدار، الملابس.'},
+        {t:'أنت هنا. هذا حقيقي. هذا يكفي.'}
+      ],note:{cls:'t',text:'الوحدة فكرة. هذه اللحظة — واقعية.'}}
+    ]
+  },
+  fear:{cls:'p',label:'خائف/ة',
+    resp:'الخوف وحيداً/ة في الملجأ من أثقل المشاعر. <strong>هذا ليس ضعفاً</strong> — جسدك يفعل بالضبط ما يجب.',
+    nav:'أدوات — الخوف',h2:'مع الخوف<br>معاً.',
+    body:'الخوف يحتاج مساحة — ثم أداة تساعده على الهبوط. إليك ثلاثة:',
+    intrIco:'🛡️',intrText:'الملجأ يستطيع احتواء الخوف. <strong>جسدك يعرف كيف يبقى — حتى وحيداً/ة.</strong>',
+    tools:[
+      {ico:'🫁',title:'تنفس يوقف الموجة',tag:'جسد',tagCls:'t',desc:'الخوف يأتي بموجات. الزفير الطويل يوقف الموجة من الداخل.',steps:[
+        {t:'شهيق بطيء من الأنف — ٤ ثوانٍ.'},
+        {t:'توقف — ثانيتان.'},
+        {t:'زفير طويل من الفم — ٦ ثوانٍ. الزفير هو المفتاح.'},
+        {t:'كرر/ي ٤ مرات. يبدأ الجسم بالتباطؤ.'}
+      ],note:{cls:'t',text:'الزفير الطويل يُفعّل جهاز الاسترخاء الجسدي. هذا ليس "تنفساً" — بل أداة فسيولوجية.'}},
+      {ico:'🧱',title:'الجدار الذي يحملني',tag:'جسد',tagCls:'t',desc:'الجسم يحتاج إلى الشعور بـ"الدعم" — جسدياً أيضاً:',steps:[
+        {t:'اجلس/ي بظهر مستقيم على الجدار — اشعر/ي به.'},
+        {t:'ادفع/ي ظهرك للجدار ٥ ثوانٍ — الجدار لا يتراجع.'},
+        {t:'أرخِ/ي. اشعر/ي بدعم الجدار بلا جهد.'},
+        {t:'قل/ي في قلبك: "الملجأ يحملني. لن أهرب."'}
+      ],note:{cls:'t',text:'الملامسة الجسدية مع بنية ثابتة ترسل إشارة أمان للدماغ خلال ثوانٍ.'}},
+      {ico:'💭',title:'أوقف الدوامة',tag:'أفكار',tagCls:'k',desc:'الخوف ينتج أفكاراً كارثية. إليك كيف توقفها:',steps:[
+        {t:'لاحظت/ي أن الفكرة تدور؟ قل/ي بصوت: "توقف."'},
+        {t:'اسأل/ي: "ماذا أعرف بيقين الآن؟" — حقائق فقط.'},
+        {t:'حقيقة ١: أنا في الملجأ. حقيقة ٢: الملجأ يحمي. حقيقة ٣: لديّ هواء.'},
+        {t:'عد/ي للحقائق حين تعود الفكرة. مراراً وتكراراً.'}
+      ],note:{cls:'p',text:'الخوف يحب "ماذا لو" — والحقائق تكسر الحلقة.'}}
+    ]
+  },
+  miss:{cls:'t',label:'مشتاق/ة',
+    resp:'الشوق علامة على أنك تهتم/ين وأن لديك أشخاصاً يحبونك. <strong>هم يشتاقون إليك أيضاً — الآن.</strong>',
+    nav:'أدوات — الشوق',h2:'العيش<br>مع الشوق.',
+    body:'الشوق محبة لا تعرف أين تركض. إليك كيف تعطيها اتجاهاً:',
+    intrIco:'🤍',intrText:'الشوق لا يعني المعاناة. يمكن <strong>حمله برفق.</strong>',
+    tools:[
+      {ico:'📸',title:'تفعيل الذاكرة',tag:'خيال',tagCls:'p',desc:'الذاكرة طريقة للعيش معهم حتى حين لا يكونون هنا:',steps:[
+        {t:'أغمض/ي عينيك. فكّر/ي في لحظة جميلة واحدة مع الشخص الذي تشتاق إليه.'},
+        {t:'ماذا رأيت/ِ؟ ماذا سمعت/ِ؟ ماذا شعرت/ِ؟'},
+        {t:'اجلس/ي في تلك اللحظة ٣٠ ثانية — لا تهرب منها.'},
+        {t:'قل/ي: "أحمل هذه اللحظة. لن تذهب إلى أي مكان."'}
+      ],note:{cls:'p',text:'الذاكرة العاطفية حقيقية — الدماغ يعيشها كحضور فعلي.'}},
+      {ico:'✍️',title:'اكتب/ي لهم',tag:'مشاعر',tagCls:'p',desc:'لا يجب الإرسال. حتى الكتابة وحدها تربطك.',steps:[
+        {t:'افتح/ي ملاحظات. اكتب/ي "مرحباً [اسم],"'},
+        {t:'اكتب/ي جملة واحدة: ما الشيء الذي تفتقده/ين أكثر؟'},
+        {t:'اكتب/ي: "ما أحبه فيك أكثر هو..."'},
+        {t:'احفظ/ي أو أرسل/ي. يمكنك أيضاً قراءتها لنفسك فقط.'}
+      ],note:{cls:'p',text:'الكتابة لشخص عزيز تحوّل الشوق المبهم إلى تواصل حقيقي.'}},
+      {ico:'🌙',title:'اثنان تحت نفس السماء',tag:'خيال',tagCls:'t',desc:'تأمّل بصري بسيط يساعد كثيراً:',steps:[
+        {t:'أغمض/ي عينيك. تخيّل/ي السماء فوقك — فوق الملجأ أيضاً.'},
+        {t:'تخيّل/ي الشخص الذي تشتاق إليه — تحت نفس السماء.'},
+        {t:'كلاكما مرتبطان بنفس الفضاء. المسافة جسدية فقط.'},
+        {t:'قل/ي في قلبك: "نحن معاً — فقط منفصلان للحظة."'}
+      ],note:{cls:'t',text:'تصوّر القرب يقلل حدة الشوق.'}}
+    ]
+  },
+  worry:{cls:'k',label:'قلق/ة',
+    resp:'القلق وحيداً/ة ثقيل جداً. <strong>القلق يُظهر أنك تهتم/ين</strong> — وسنعمل معه لا ندفعه.',
+    nav:'أدوات — القلق',h2:'مع القلق<br>لا داخله.',
+    body:'القلق غير المُدار يُغرق. هذه الأدوات تساعد على وضعه في مكانه:',
+    intrIco:'📦',intrText:'القلق يحاول حل مشاكل — لكن في الملجأ لا شيء لحلّه. <strong>يمكن وضعه جانباً للحظة.</strong>',
+    tools:[
+      {ico:'📦',title:'صندوق القلق',tag:'أفكار',tagCls:'k',desc:'تقنية تسمح للقلق بالوجود — دون السيطرة:',steps:[
+        {t:'قل/ي بصوت: "قلقي الآن هو: ..."'},
+        {t:'تخيّل/ي أنك تضعه داخل صندوق.'},
+        {t:'قل/ي: "لم أنسَك. لكن الآن — ليس الآن."'},
+        {t:'الصندوق مغلق. افتح/يه عند الخروج من الملجأ.'}
+      ],note:{cls:'t',text:'الفصل العقلي للقلق عن اللحظة يقلل الاجترار.'}},
+      {ico:'✅',title:'ما الذي بيدي الآن؟',tag:'أفكار',tagCls:'k',desc:'القلق = الركض على ما لا تتحكم فيه. لنعد لما نتحكم فيه:',steps:[
+        {t:'ما الذي بيدي الآن في الملجأ؟ سجّل/ي ٣ أشياء.'},
+        {t:'مثلاً: الجلوس في مكان ثابت، التنفس، الاستماع لما يحدث.'},
+        {t:'لكل شيء — افعل/ي ذلك. حتى فعل صغير.'},
+        {t:'ما ليس بيدي — وضعته في الصندوق. لن أتعامل معه الآن.'}
+      ],note:{cls:'t',text:'الشعور بالسيطرة، حتى على شيء صغير، يقلل القلق.'}},
+      {ico:'🔍',title:'حقائق مقابل مخاوف',tag:'أفكار',tagCls:'k',desc:'القلق يخلط بين ما هو موجود وما يُتخيَّل:',steps:[
+        {t:'اكتب/ي القلق: "أخشى أن..."'},
+        {t:'اسأل/ي: "ماذا أعرف بيقين أنه صحيح الآن؟"'},
+        {t:'افصل/ي: هذه حقيقة / هذا خوف. كلاهما صحيح — لكنهما مختلفان.'},
+        {t:'تصرّف/ي وفق الحقائق. المخاوف — ستجلس في الصندوق.'}
+      ],note:{cls:'p',text:'القلق يكذب أحياناً. الحقائق — لا.'}}
+    ]
+  },
+  ok:{cls:'t',label:'بخير نسبياً',
+    resp:'جيد أنك بخير. <strong>حتى "بخير" في الملجأ وحيداً/ة يتطلب قوة</strong> — نحن هنا لتعزيزها.',
+    nav:'أدوات — الحفاظ على ذلك',h2:'نحافظ<br>على "بخير".',
+    body:'حين تشعر/ين بخير — يمكن استخدام الوقت للتعزيز. إليك بعض الأدوات:',
+    intrIco:'⚡',intrText:'<strong>"بخير" في الملجأ وحيداً/ة إنجاز.</strong> لنعمّقه.',
+    tools:[
+      {ico:'🧘',title:'لحظة هدوء مقصودة',tag:'جسد',tagCls:'t',desc:'حين تشعر/ين بخير — هذا هو الوقت لتعميق الهدوء:',steps:[
+        {t:'أغمض/ي عينيك. خذ/ي ٣ أنفاس بطيئة.'},
+        {t:'اجلس/ي مرتاحاً/ة — ولاحظ/ي: هل الجسم مرتاح؟ أين التوتر؟'},
+        {t:'أرخِ/ي التوتر في مكان واحد من جسدك.'},
+        {t:'قل/ي: "أنا بخير. الملجأ بخير. بعد قليل."'}
+      ],note:{cls:'t',text:'الهدوء المقصود يدوم أطول من الهدوء العشوائي.'}},
+      {ico:'🎧',title:'املأ/ي الوقت',tag:'بيئة',tagCls:'k',desc:'الوقت الفارغ في الملجأ يخلق قلقاً. لنملأه:',steps:[
+        {t:'اختر/ي: موسيقى / بودكاست / كتاب / لعبة على الهاتف.'},
+        {t:'قرّر/ي: "سأفعل X حتى يُعلَن بإمكانية الخروج."'},
+        {t:'هذا ليس هروباً — بل إدارة ذكية للوقت.'},
+        {t:'إذا كان لديك قط/كلب — العب/ي معه. هذا يساعد أيضاً.'}
+      ],note:{cls:'t',text:'الانشغال المقصود يمنع الانزلاق من "بخير" إلى قلق.'}},
+      {ico:'💌',title:'أرسل/ي محبة',tag:'اجتماعي',tagCls:'p',desc:'حين تشعر/ين بخير — هذا هو وقت ربط الآخرين:',steps:[
+        {t:'أرسل/ي رسالة قصيرة لشخص تحبه: "أنا في الملجأ، بخير. أفكر فيك."'},
+        {t:'أرسل/ي تحيات لصديق/ة قد يشعر/ين بالوحدة.'},
+        {t:'اكتب/ي لأم/أب/أطفال — حتى جملة واحدة.'},
+        {t:'التواصل مع الآخرين يقوّيك أيضاً.'}
+      ],note:{cls:'p',text:'إعطاء المحبة حين تكون بخير — يعزّز الـ"بخير".'}}
+    ]
+  },
+  calm:{cls:'t',label:'أحاول البقاء هادئاً/ة',
+    resp:'<strong>الحفاظ على الهدوء وحيداً/ة — قوة</strong>. إليك أدوات تساعدك على الإمساك بذلك.',
+    nav:'أدوات — الحفاظ على الهدوء',h2:'نمسك<br>بالهدوء.',
+    body:'الهدوء في الملجأ وحيداً/ة هو اختيار واعٍ. إليك كيف تعزّزه:',
+    intrIco:'🌊',intrText:'هدوءك ليس مصادفة — هو <strong>اختيار شجاع</strong>. لنعزّزه.',
+    tools:[
+      {ico:'🫁',title:'تنفس التثبيت',tag:'جسد',tagCls:'t',desc:'التنفس المقصود يحافظ على الهدوء حتى حين تأتي الأصوات:',steps:[
+        {t:'شهيق — ٤ ثوانٍ. توقف — ٤. زفير — ٤. توقف — ٤.'},
+        {t:'كرر/ي ٤ مرات. حدّد/ي إيقاعاً "يخصّك".'},
+        {t:'حين يأتي صوت جديد — عد/ي للتنفس. إنه مرساتك.'},
+        {t:'الهدوء لن يختفي — أنت تمسك به.'}
+      ],note:{cls:'t',text:'إيقاع تنفس ثابت = إشارة للجسم أن كل شيء بخير.'}},
+      {ico:'🏔️',title:'تصوّر الثبات',tag:'خيال',tagCls:'k',desc:'خيال يعزز شعور الثبات الذي لديك:',steps:[
+        {t:'أغمض/ي عينيك. تخيّل/ي جبلاً كبيراً.'},
+        {t:'الجبل لا يتحرك في الريح. لا يتحرك في المطر.'},
+        {t:'تخيّل/ي أنك الجبل — لا الريح.'},
+        {t:'قل/ي: "أنا ثابت/ة. الأصوات تمر — وأنا أبقى."'}
+      ],note:{cls:'t',text:'تصوّر الثبات يعزّزه في الجسم.'}},
+      {ico:'📋',title:'فعل واحد بيدك',tag:'أفكار',tagCls:'k',desc:'هدوء + فعل = الأقوى:',steps:[
+        {t:'ما الفعل الصغير الواحد الذي تستطيع فعله الآن؟'},
+        {t:'مثلاً: ترتيب زاوية، شرب ماء، كتابة قائمة.'},
+        {t:'افعل/يه ببطء ووعي — لا هروباً بل لتكون/ي حاضراً/ة.'},
+        {t:'الهدوء + الفعل = شعور حقيقي بالسيطرة.'}
+      ],note:{cls:'t',text:'فعل صغير في الملجأ يعزز الشعور بالسيطرة والهدوء.'}}
+    ]
+  }
+};
+
+function setProg(n){
+  for(var i=1;i<=4;i++){
+    var el=document.getElementById('pg'+i);if(!el) continue;
+    var h='';for(var j=0;j<TOTAL;j++) h+='<div class="pd'+(j<n?' done':j===n-1?' cur':'')+'" ></div>';
+    el.innerHTML=h;
+  }
+}
+
+function go(n){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  document.getElementById('s'+n).classList.add('on');
+  window.scrollTo(0,0);
+  if(n>=1&&n<=4) setProg(n);
+  if(n===5){var fa=document.getElementById('final-anchor');if(fa) fa.textContent=selAnch||'';}
+}
+
+function pickFeel(el,feel,col){
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.remove('sel-t','sel-p','sel-k');});
+  el.classList.add('sel-'+col);selFeel=feel;
+  var d=FEEL_DATA[feel];if(!d) return;
+  var rb=document.getElementById('feel-resp');
+  var rt=document.getElementById('feel-resp-text');
+  rb.className='resp-block'+(d.cls==='p'?' p':d.cls==='k'?' k':'');
+  rt.innerHTML=d.resp;rb.style.display='block';
+  document.getElementById('feel-next').style.display='block';
+  buildTools(d);
+}
+
+function buildTools(d){
+  document.getElementById('tools-nav-title').textContent=d.nav;
+  document.getElementById('tools-h2').innerHTML=d.h2;
+  document.getElementById('tools-body').textContent=d.body;
+  document.getElementById('tools-intro-ico').textContent=d.intrIco;
+  document.getElementById('tools-intro-text').innerHTML=d.intrText;
+  var list=document.getElementById('tools-list');
+  list.innerHTML=d.tools.map(function(t,i){
+    var steps=t.steps.map(function(s,si){
+      return '<div class="tc-step"><div class="ts-num '+t.tagCls+'">'+(si+1)+'</div><div class="ts-text">'+s.t+'</div></div>';
+    }).join('');
+    var note=t.note?'<div class="tc-note '+t.note.cls+'">💡 '+t.note.text+'</div>':'';
+    return '<div class="tool-card">'
+      +'<div class="tc-head" onclick="toggleTool('+i+')">'
+      +'<div class="tc-ico-wrap '+t.tagCls+'">'+t.ico+'</div>'
+      +'<div><div class="tc-title">'+t.title+'</div><div class="tc-tag '+t.tagCls+'">'+t.tag+'</div></div>'
+      +'<div class="tc-arrow" id="arr'+i+'">▼</div></div>'
+      +'<div class="tc-body" id="tcb'+i+'">'
+      +'<div class="tc-inner"><div class="tc-desc">'+t.desc+'</div>'
+      +'<div class="tc-steps">'+steps+'</div>'+note+'</div></div></div>';
+  }).join('');
+}
+
+function toggleTool(i){
+  var body=document.getElementById('tcb'+i);
+  var arr=document.getElementById('arr'+i);
+  var open=body.classList.contains('open');
+  body.classList.toggle('open',!open);
+  if(arr) arr.style.transform=open?'':'rotate(180deg)';
+}
+
+function updateViz(){
+  var inp=document.getElementById('person-name');
+  var name=(inp?inp.value.trim():'');
+  personName=name;
+  var vb=document.getElementById('viz-box');
+  var vt=document.getElementById('viz-text');
+  if(!name){if(vb) vb.style.display='none';return;}
+  vb.style.display='block';
+  vt.innerHTML='<span class="vb-name">'+name+'</span> يفكر/تفكر فيك الآن — في هذه اللحظة بالذات. لا يستطيعون التواجد جسدياً — لكنهم معك.';
+}
+
+function sendMsg(){
+  var name=personName||'';
+  var txt=name?('مرحباً '+name+'، دخلت الملجأ وحدي. أفكر فيك ❤️'):'مرحباً، دخلت الملجأ. أفكر فيك ❤️';
+  if(navigator.share){navigator.share({text:txt}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){alert('تم النسخ — الصق/ي في واتساب');});}
+  go(4);
+}
+
+function pickAnch(el,txt){
+  document.querySelectorAll('.anch').forEach(function(a){a.classList.remove('sel');});
+  el.classList.add('sel');selAnch=txt;
+  document.getElementById('anch-next').style.display='block';
+}
+</script>
+</body>
+</html>
